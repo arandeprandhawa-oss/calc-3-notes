@@ -92,6 +92,10 @@
         {
             "label": "15.2 General Regions",
             "file": "pages/15.2 Double Integrals over General Regions.html"
+        },
+        {
+            "label": "15.3 Polar Coordinates",
+            "file": "pages/15.3 Double Integrals in Polar Coordinates.html"
         }
     ]
 }
