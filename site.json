@@ -96,6 +96,10 @@
         {
             "label": "15.3 Polar Coordinates",
             "file": "pages/15.3 Double Integrals in Polar Coordinates.html"
+        },
+        {
+            "label": "15.5–15.6 Surface Area and Triple Integrals",
+            "file": "pages/15.5-15.6 Surface Area and Triple Integrals.html"
         }
     ]
 }
