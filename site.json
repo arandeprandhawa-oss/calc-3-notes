@@ -104,6 +104,10 @@
         {
             "label": "15.6–15.7 Cylindrical Coordinates",
             "file": "pages/15.6-15.7 Triple Integrals and Cylindrical Coordinates.html"
+        },
+        {
+            "label": "15.8 Spherical Coordinates",
+            "file": "pages/15.8 Triple Integrals in Spherical Coordinates.html"
         }
     ]
 }
