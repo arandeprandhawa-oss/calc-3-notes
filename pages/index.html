@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calc III lecture notes</title><style>
+:root{
+  --bg:#f6f4ef; --paper:#fffdf9; --ink:#1d2330; --mut:#5d6675; --line:#e2ddd2; --soft:#efebe2;
+  --accent:#2f5fd0; --accent-soft:#e8eefc;
+  --u:#0a8f63; --v:#6a4be0; --p:#e07a00; --w:#d0364f; --b:#1f6fd1; --th:#c2410c; --ax:#8b919c; --g:#0e9aa7;
+  --thm:#2f5fd0; --thm-bg:#eef3fe; --def:#0a8f63; --def-bg:#e9f7f1; --ex:#b45309; --ex-bg:#fdf3e3;
+  --pf:#5d6675; --pf-bg:#f3f1ec; --xp:#7c3aed; --xp-bg:#f4effe; --exam:#be123c; --exam-bg:#fdeef1;
+  --shadow:0 1px 2px rgba(30,30,40,.05),0 8px 24px rgba(30,30,40,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12151b; --paper:#1a1f28; --ink:#e8eaf0; --mut:#a0a8b6; --line:#2c3440; --soft:#222834;
+    --accent:#86a8ff; --accent-soft:#1f2a44;
+    --u:#3ddc9c; --v:#a892ff; --p:#ffab40; --w:#ff7088; --b:#6cb2ff; --th:#ff9d66; --ax:#7b8494; --g:#4fd4de;
+    --thm:#86a8ff; --thm-bg:#1b2438; --def:#3ddc9c; --def-bg:#15291f; --ex:#ffb454; --ex-bg:#2b2213;
+    --pf:#a0a8b6; --pf-bg:#20252e; --xp:#c0a2ff; --xp-bg:#241c38; --exam:#ff7a94; --exam-bg:#2e1a20;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--accent)}
+.hero{padding:44px 0 18px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+h1{font:700 clamp(32px,5vw,52px)/1.08 Georgia,"Iowan Old Style","Palatino Linotype",serif;margin:.25em 0 .3em;letter-spacing:-.01em}
+h1 .num{color:var(--accent)}
+.sub{font-size:19px;color:var(--mut);max-width:60ch;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pill{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--mut)}
+.pill b{color:var(--ink);font-weight:600}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--mut)}
+.key b{color:var(--ink)}
+.key span{display:block}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  margin:18px -20px 0;padding:10px 20px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.toc a{flex:none;text-decoration:none;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);white-space:nowrap}
+.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-top:34px}
+h2{font:700 29px/1.2 Georgia,"Iowan Old Style",serif;margin:0 0 4px;display:flex;align-items:baseline;gap:12px;scroll-margin-top:64px}
+h2 .n{font:700 13px/1 "Inter",system-ui,sans-serif;letter-spacing:.1em;color:var(--paper);background:var(--accent);border-radius:6px;padding:5px 8px;transform:translateY(-4px)}
+.lede{color:var(--mut);margin:2px 0 14px;max-width:72ch}
+h3{font-size:17px;margin:20px 0 6px;letter-spacing:.01em}
+.blk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;margin:14px 0 22px}
+.blk.wide{grid-template-columns:minmax(0,1fr)}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow);min-width:0}
+.notes>:first-child{margin-top:0}.notes>:last-child{margin-bottom:0}
+p{margin:.6em 0}
+.photos{display:flex;flex-direction:column;gap:12px;position:sticky;top:62px}
+.photos figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.photos img{display:block;width:100%;height:auto;cursor:zoom-in;background:#ddd}
+.photos figcaption{font-size:12.5px;color:var(--mut);padding:6px 10px;line-height:1.35}
+.photos figcaption b{color:var(--ink);font-weight:600}
+.card{border-radius:12px;padding:12px 16px 12px 18px;margin:14px 0;border-left:4px solid var(--c);background:var(--cb)}
+.card>.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.card>:last-child{margin-bottom:0}
+.thm{--c:var(--thm);--cb:var(--thm-bg)} .def{--c:var(--def);--cb:var(--def-bg)} .ex{--c:var(--ex);--cb:var(--ex-bg)}
+.pf{--c:var(--pf);--cb:var(--pf-bg)} .xp{--c:var(--xp);--cb:var(--xp-bg);font-size:15.5px} .exam{--c:var(--exam);--cb:var(--exam-bg);font-size:15.5px}
+.xp .tag::before{content:"\270E\00a0"}
+.boxed{border:2px solid var(--accent);border-radius:12px;padding:4px 14px;margin:12px auto;background:var(--accent-soft);width:fit-content;max-width:100%}
+.boxed.red{border-color:var(--w);background:color-mix(in srgb,var(--w) 9%,var(--paper))}
+.boxed .cap{display:block;text-align:center;font-size:13px;color:var(--mut);margin:-4px 0 8px}
+.dm{margin:.7em 0;text-align:center;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.dm svg,.im svg{max-width:none}
+.im{white-space:nowrap}
+.steps .dm{margin:.45em 0}
+figure.fg{margin:16px 0;text-align:center}
+figure.fg svg.fig{max-width:100%;height:auto}
+figure.fg figcaption{font-size:13.5px;color:var(--mut);margin-top:4px;max-width:66ch;margin-inline:auto;text-align:center;line-height:1.45}
+figure.fg figcaption b{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 22px;align-items:center}.two>*,.three>*{min-width:0}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;align-items:start}
+.st{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:currentColor;stroke:none}
+text.fl{font-family:"Inter",system-ui,sans-serif}
+.lblbg{fill:var(--paper);opacity:.86}
+.c-ink{color:var(--ink)}.c-mut{color:var(--mut)}.c-ax{color:var(--ax)}.c-u{color:var(--u)}.c-v{color:var(--v)}.c-p{color:var(--p)}
+.c-w{color:var(--w)}.c-b{color:var(--b)}.c-th{color:var(--th)}.c-g{color:var(--g)}.c-acc{color:var(--accent)}
+.t-u{color:var(--u);font-weight:600}.t-v{color:var(--v);font-weight:600}.t-p{color:var(--p);font-weight:600}.t-w{color:var(--w);font-weight:600}.t-b{color:var(--b);font-weight:600}.t-th{color:var(--th);font-weight:600}
+table.t{border-collapse:collapse;margin:12px auto;font-size:15.5px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:middle}
+table.t th{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+ol.props{padding-left:1.5em;margin:.5em 0}ol.props li{margin:.3em 0;padding-left:.2em}
+.aside{color:var(--mut);font-size:15px}
+.anat{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px;margin:14px 0}
+.anat .part{border:2px dashed var(--c);border-radius:12px;padding:4px 12px 8px;text-align:center}
+.anat .part small{display:block;color:var(--c);font-weight:600;font-size:13.5px}
+.anat .op{align-self:center;font-size:20px;color:var(--mut)}
+.widget{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:var(--soft)}
+.widget h4{margin:0 0 4px;font-size:15px}
+.widget .ctl{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:14.5px;margin-top:6px}
+.widget input[type=range]{width:210px;accent-color:var(--accent)}
+.widget .read{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.widget .read span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.widget>svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.sheet .cell{min-width:0}.sheet .cell svg.fig{display:block;margin:0 auto}
+svg.fig{max-width:100%;height:auto}
+.sheet .cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sheet .cell h4{margin:0 0 2px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+details{margin:.4em 0}summary{cursor:pointer;font-weight:600;color:var(--xp)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.9);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:14px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media (max-width:900px){
+  body{font-size:16px}
+  .blk{grid-template-columns:minmax(0,1fr)}
+  .photos{position:static;flex-direction:row;flex-wrap:wrap}.photos figure{flex:1 1 220px;max-width:420px}
+  .notes{padding:16px;overflow-x:auto}
+  table.t{display:block;overflow-x:auto;max-width:100%}
+  .boxed{overflow-x:auto}
+  h2{font-size:24px}
+}
+@media print{
+  :root{--bg:#fff;--paper:#fff}
+  body{font-size:11.5pt}.toc,#lb,.widget .ctl,.eyebrow a{display:none!important}
+  .wrap{max-width:none;padding:0}.blk{grid-template-columns:minmax(0,1fr) 190px;gap:14px}
+  .notes,.photos figure{box-shadow:none}.photos{position:static}
+  .card,figure,.boxed,.photos figure{break-inside:avoid}h2,h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+a.c{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+a.c:hover{border-color:var(--accent)}
+a.c .n{font:700 30px/1 Georgia,serif;color:var(--accent)} a.c .t{font:700 19px/1.25 Georgia,serif} a.c .d{color:var(--mut);font-size:15px} a.c .m{color:var(--mut);font-size:12.5px;margin-top:6px}
+.count{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cd{display:flex;align-items:center;gap:16px;border-left:4px solid var(--c);background:var(--cb);border-radius:12px;padding:12px 18px}
+.cd .num-wrap{flex:none;min-width:64px;text-align:center}
+.cd .big{display:block;font:700 38px/1 Georgia,serif;color:var(--c)}
+.cd .unit{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--c);margin-top:4px}
+.cd .t{display:block;font:700 19px/1.25 Georgia,serif}
+.cd .m{display:block;color:var(--mut);font-size:14px}
+</style><style id="nw-added">
+.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.gh{grid-column:1/-1;margin:14px 0 -4px;font:700 22px/1.2 Georgia,"Iowan Old Style",serif;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gh small{font:500 14px/1.3 "Inter",system-ui,sans-serif;color:var(--mut)}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.find input{flex:1 1 280px;max-width:520px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.find input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.find span{font-size:14px;color:var(--mut)}
+.resume{display:none;margin-top:14px;background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:10px 16px;font-size:15.5px}
+.resume.on{display:block}
+a.c .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+a.c .tags i{font-style:normal;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--xp-bg);color:var(--xp)}
+a.c[hidden],.gh[hidden]{display:none}
+.none{display:none;color:var(--mut);margin-top:18px}.none.on{display:block}
+@media print{.find,.resume{display:none!important}}
+</style><style id="site-zoom">@media (min-width:900px){html{zoom:0.8}}</style></head><body><div class="wrap"><header class="hero"><div class="eyebrow">MATH 2321 · Calculus III · Fall 2026</div>
+<h1>Lecture notes, <span class="num">12.1 – 15.8</span></h1>
+<p class="sub">One page per lecture PDF. Every board line typed out, every sketch redrawn, and the original photos alongside. Each lecture page now ends with questions to ask yourself, with the answers hidden until you want them.</p></header>
+<div class="count"><div class="cd exam" data-date="2026-11-20"><span class="num-wrap"><span class="big">–</span><span class="unit">days</span></span><span><span class="t">Term Test 2</span><span class="m">Friday, Nov 20</span></span></div></div>
+<div class="resume" id="resume"></div><div class="find"><input type="search" id="find" placeholder="Search the lectures: try “curvature”, “tangent plane”, “14.5” …" aria-label="Search the lectures" autocomplete="off"><span id="find-n"></span></div><p class="none" id="none">No page matches that search.</p><div class="grid"><h2 class="gh">Course documents</h2><a class="c" href="2321%20Course%20Outline.html"><span class="n">Outline</span><span class="t">Course Outline</span><span class="d">Instructor and office hours, grade weights, test dates, letter grades, course rules</span><span class="m">Fall 2026 · Daryl Funk · 5-page handout</span></a><a class="c" href="2321%20Lecture%20Schedule%20and%20Exercises.html"><span class="n">Exercises</span><span class="t">Lecture Schedule &amp; Exercises</span><span class="d">Every assigned Stewart exercise by section, with lecture dates and tick-off progress</span><span class="m">27 sections · 276 exercises · Test 1 Oct 16 · Test 2 Nov 20</span></a><h2 class="gh">Chapter 12 <small>Vectors and the Geometry of Space</small></h2><a class="c" href="12.1%20Three-Dimensional%20Coordinate%20Systems.html"><span class="n">12.1</span><span class="t">Three-Dimensional Coordinate Systems</span><span class="d">Points in space, curves vs surfaces, distance, spheres</span><span class="m">Lecture Sept 8, 2026 · 24 pages · 27 original images</span><span class="tags"><i>New: Point plotter</i><i>New: Equation → surface</i></span></a><a class="c" href="12.2%20Vectors.html"><span class="n">12.2</span><span class="t">Vectors</span><span class="d">Addition, scalars, components, length, i j k, unit vectors, forces</span><span class="m">Lecture Sept 11, 2026 · 9 pages · 21 original images</span><span class="tags"><i>New: Draggable vectors</i></span></a><a class="c" href="12.3%20The%20Dot%20Product.html"><span class="n">12.3</span><span class="t">The Dot Product</span><span class="d">Angle, orthogonality, direction cosines, projections, work</span><span class="m">Lecture Sept 16, 2026 · 12 pages · 20 original images</span><span class="tags"><i>New: Direction angles in 3-D</i></span></a><a class="c" href="12.4%20The%20Cross%20Product.html"><span class="n">12.4</span><span class="t">The Cross Product</span><span class="d">Derivation, determinant, right-hand rule, area, properties</span><span class="m">Lecture Sept 18, 2026 · 10 pages · 18 original images</span><span class="tags"><i>New: Right-hand rule in 3-D</i></span></a><a class="c" href="12.5%20Equations%20of%20Lines%20and%20Planes.html"><span class="n">12.5</span><span class="t">Equations of Lines and Planes</span><span class="d">Triple product, torque, lines, planes, line meets plane</span><span class="m">Lecture Sept 23, 2026 · 9 pages · 21 original images</span><span class="tags"><i>New: Plane, normal and line</i></span></a><a class="c" href="12.6%20Cylinders%20and%20Quadric%20Surfaces.html"><span class="n">12.6</span><span class="t">Cylinders and Quadric Surfaces</span><span class="d">Angle between planes, point-to-plane distance, conics, cylinders, quadrics</span><span class="m">Lecture Sept 25, 2026 · 17 pages · 31 original images</span><span class="tags"><i>New: Quadric surface slicer</i></span></a><h2 class="gh">Chapter 13 <small>Vector Functions</small></h2><a class="c" href="13.1-13.2%20Vector%20Functions%20and%20Derivatives.html"><span class="n">13.1–13.2</span><span class="t">Vector Functions, Derivatives and Tangents</span><span class="d">Space curves, limits, curve of intersection, r′(t), tangent lines, rules</span><span class="m">Lecture Oct 2, 2026 · 17 pages · 28 original images</span><span class="tags"><i>New: Space-curve tracer</i></span></a><a class="c" href="13.2-13.3%20Arc%20Length%20and%20Curvature.html"><span class="n">13.2–13.3</span><span class="t">Integrals, Arc Length and Curvature</span><span class="d">Unit tangent, integrals of vector functions, arc length, reparametrizing by arc length, curvature formulas</span><span class="m">Lecture Oct 7, 2026 · 18 pages · 26 original images</span></a><a class="c" href="13.3-13.4%20Curvature%20and%20Motion%20in%20Space.html"><span class="n">13.3–13.4</span><span class="t">Curvature, TNB Frame, Velocity and Acceleration</span><span class="d">Curvature, unit normal and binormal, normal and osculating planes, osculating circle, velocity, projectiles</span><span class="m">Lecture Oct 9, 2026 · 11 pages · 24 original images</span></a><h2 class="gh">Chapter 14 <small>Partial Derivatives (begins partway through the 13.4–14.1 lecture)</small></h2><a class="c" href="13.4-14.1%20Acceleration%20Components%20and%20Functions%20of%20Several%20Variables.html"><span class="n">13.4–14.1</span><span class="t">Acceleration Components, Functions of Several Variables</span><span class="d">Tangential and normal components of acceleration, functions of two variables, domain and range, graphs, linear functions, traces</span><span class="m">Lecture Oct 14, 2026 · 13 pages · 16 original images</span></a><a class="c" href="14.1-14.2%20Level%20Curves%20and%20Limits.html"><span class="n">14.1–14.2</span><span class="t">Level Curves, Limits and Continuity</span><span class="d">Graphs in Desmos, level curves and contour maps, limits of functions of two variables, ε–δ definition, two-path test, limit laws, Squeeze Theorem, continuity</span><span class="m">Lecture Oct 21, 2026 · 18 pages · 27 original images</span></a><a class="c" href="14.2-14.4%20Partial%20Derivatives%20and%20Tangent%20Planes.html"><span class="n">14.2–14.4</span><span class="t">Continuity, Partial Derivatives and Tangent Planes</span><span class="d">Continuity of compositions, limits in more than two variables, partial derivatives and notation, implicit differentiation, higher partial derivatives, Clairaut’s Theorem, tangent planes</span><span class="m">Lecture Oct 23, 2026 · 12 pages · 25 original images</span></a><a class="c" href="14.4%20Linear%20Approximations%20and%20Differentials.html"><span class="n">14.4</span><span class="t">Linear Approximations, Differentiability and Differentials</span><span class="d">Tangent plane example, linearization and linear approximation, partials that are not continuous, the increment Δz, differentiability and Theorem 8, differentials and the total differential, estimating a change with dz</span><span class="m">Lecture Oct 28, 2026 · 8 pages · 24 original images</span></a><a class="c" href="14.5%20The%20Chain%20Rule.html"><span class="n">14.5</span><span class="t">The Chain Rule</span><span class="d">Chain Rule for z = f(x(t), y(t)) and its proof, dz/dt along a curve in Desmos, the case x = g(s, t) and y = h(s, t), the general version, implicit differentiation with dy/dx = −Fx/Fy and ∂z/∂x = −Fx/Fz</span><span class="m">Lecture Oct 30, 2026 · 11 pages · 18 original images</span></a><a class="c" href="14.6%20Directional%20Derivatives%20and%20the%20Gradient.html"><span class="n">14.6</span><span class="t">Directional Derivatives and the Gradient</span><span class="d">Partial derivatives as rates of change, the directional derivative and its formula with proof, the gradient and scalar projection, three variables, the direction of fastest change, tangent planes to level surfaces</span><span class="m">Lecture Nov 4, 2026 · 14 pages · 23 original images</span></a><a class="c" href="14.7%20Maximum%20and%20Minimum%20Values.html"><span class="n">14.7</span><span class="t">Maximum and Minimum Values</span><span class="d">Local maximum and minimum, fx = fy = 0 and the horizontal tangent plane, critical points, completing the square, saddle points and traces, the Second Derivatives Test and the proof of its first case, D as a determinant, classifying the critical points of 3xy − x⁴ − y⁴ − 1</span><span class="m">Lecture Nov 6, 2026 · 9 pages · 17 original images</span><span class="tags"><i>Lecture Nov 6, 2026</i><i>9 pages</i><i>17 original images</i></span></a><a class="c" href="14.7-14.8%20Absolute%20Extrema%20and%20Lagrange%20Multipliers.html"><span class="n">14.7–14.8</span><span class="t">Absolute Extrema and Lagrange Multipliers</span><span class="d">Boundary points, closed and bounded sets, the Extreme Value Theorem for two variables, absolute max and min of 3xy − x⁴ − y⁴ − 1 on a rectangle, Lagrange multipliers and ∇f = λ∇g, the can made from 8 m² of aluminium, extreme values of 3x² + y² on the hyperbola xy = 1</span><span class="m">Lecture Nov 6, 2026 · 9 pages · 17 original images</span><span class="tags"><i>Lecture Nov 13, 2026</i><i>15 pages</i><i>25 original images</i></span></a><h2 class="gh">Chapter 15 <small>Multiple Integrals</small></h2><a class="c" href="15.1%20Double%20Integrals%20over%20Rectangles.html"><span class="n">15.1</span><span class="t">Double Integrals over Rectangles</span><span class="d">Calc II Riemann sums, the solid under z = f(x, y) over a rectangle, double Riemann sums and the double integral, integrable functions, the quarter-sphere example, iterated integrals, Fubini’s Theorem and cross-sections A(x) and A(y), ∬ x cos(xy) dA, products g(x)h(y), average value</span><span class="m">Lecture Nov 18, 2026 · 15 pages · 21 original images</span></a><a class="c" href="15.2%20Double%20Integrals%20over%20General%20Regions.html"><span class="n">15.2</span><span class="t">Double Integrals over General Regions</span><span class="d">Recap of the rectangle definition, a bounded region D enclosed in a rectangle and the function F, Type I regions, Type II regions, ∬ (3x² + 2y) dA between y = −x³ and y = −x⁴, reversing the order for ∫∫ cos(x²), properties 1–6, area as ∬ 1 dA, estimating ∬ (x sin x + y) dA over a disk</span><span class="m">Lecture Nov 25, 2026 · 10 pages · 17 original images</span></a><a class="c" href="15.3%20Double%20Integrals%20in%20Polar%20Coordinates.html"><span class="n">15.3</span><span class="t">Double Integrals in Polar Coordinates</span><span class="d">Polar coordinates and plotting points, several names for one point, r = 2 and θ = k, the polar curve r = 2 cos 3θ, converting between Cartesian and polar, polar rectangles, the area r* Δr Δθ of a polar subrectangle, the Riemann sum and dA = r dr dθ, ∬ (2x² + 5y) dA over a quarter annulus, general polar regions, the area enclosed by r = sin 2θ</span><span class="m">Lecture Nov 27, 2026 · 8 pages · 16 original images</span></a><a class="c" href="15.5-15.6%20Surface%20Area%20and%20Triple%20Integrals.html"><span class="n">15.5–15.6</span><span class="t">Surface Area and Triple Integrals</span><span class="d">Surface area of z = f(x, y), tangent parallelograms and the cross product a × b, the formula ∬ √(f_x² + f_y² + 1) dA, z = 3x + y² + 5 over a triangle, triple Riemann sums over a box, Fubini’s theorem, ∭ xy²z dV over a box, bounded regions, type 1 regions, ∭ xyz dV over a type 1 region</span><span class="m">Lecture Dec 2, 2026 · 17 pages · 24 original images</span></a><a class="c" href="15.6-15.7%20Triple%20Integrals%20and%20Cylindrical%20Coordinates.html"><span class="n">15.6–15.7</span><span class="t">Triple Integrals over General Regions, Cylindrical Coordinates</span><span class="d">Type 1, 2 and 3 solids, an unbounded solid where the integral is not defined, ∭ yz dV over a wedge cut from the cylinder y² + z² = 9, volume as ∭ dV, cylindrical coordinates, the surfaces r = 2, θ = π/4 and z = 3r, dV = r dz dr dθ, ∭ y² dV under z = 9 − r²</span><span class="m">Lecture Dec 4, 2026 · 11 pages · 17 original images</span></a><a class="c" href="15.8%20Triple%20Integrals%20in%20Spherical%20Coordinates.html"><span class="n">15.8</span><span class="t">Triple Integrals in Spherical Coordinates</span><span class="d">Spherical coordinates ρ, θ, φ and their ranges, the surfaces ρ = k, θ = k and φ = k, converting to rectangular coordinates, the point (5, π/3, 3π/4), spherical wedges, dV = ρ² sin φ dρ dθ dφ, ∭ e^((x²+y²+z²)^(5/6)) / ∛((x²+y²+z²)²) dV over the ball x² + y² + z² ≤ 3, volume of a ball</span><span class="m">Lecture Dec 9, 2026 · 14 pages · 24 original images</span></a></div>
+<footer>Each page is a single self-contained file: it works offline, prints cleanly, and follows your device’s light or dark setting.</footer></div><script>(function(){var n=new Date(),today=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());function day(v){var p=v.split("-");return Date.UTC(+p[0],p[1]-1,+p[2])}document.querySelectorAll(".cd").forEach(function(c){var d=Math.round((day(c.dataset.date)-today)/864e5),b=c.querySelector(".big"),u=c.querySelector(".unit");if(d>0){b.textContent=d;u.textContent=d===1?"day":"days"}else if(d===0){b.textContent="Today";u.textContent=""}else{b.textContent="Done";u.textContent=""}})})();</script><script>(function(){var inp=document.getElementById('find'),cards=[].slice.call(document.querySelectorAll('.grid a.c')),heads=[].slice.call(document.querySelectorAll('.grid .gh')),n=document.getElementById('find-n'),none=document.getElementById('none');
+function norm(t){return t.toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ');}
+var txt=cards.map(function(c){return norm(c.textContent);});
+function run(){var q=norm(inp.value).trim().split(' ').filter(Boolean),shown=0;
+  cards.forEach(function(c,i){var ok=q.every(function(w){return txt[i].indexOf(w)>=0;});c.hidden=!ok;if(ok)shown++;});
+  heads.forEach(function(h){var e=h.nextElementSibling,any=false;while(e&&!e.classList.contains('gh')){if(!e.hidden)any=true;e=e.nextElementSibling;}h.hidden=!any;});
+  n.textContent=q.length?shown+' of '+cards.length+' pages':'Press / to search';none.classList.toggle('on',!shown);}
+inp.addEventListener('input',run);
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus();}else if(e.key==='Escape'&&document.activeElement===inp){inp.value='';run();inp.blur();}});
+run();
+try{var last=JSON.parse(localStorage.getItem('calc3-last')||'null');if(last&&last.h&&last.t){var hit=cards.filter(function(c){return c.getAttribute('href')===last.h;})[0];
+  if(hit){var r=document.getElementById('resume'),a=document.createElement('a');a.href=last.h;a.textContent=last.t;r.appendChild(document.createTextNode('Continue where you left off: '));r.appendChild(a);r.classList.add('on');}}}catch(e){}
+})();</script></body></html>
